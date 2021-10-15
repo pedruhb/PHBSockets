@@ -43,7 +43,6 @@ public class Main extends HabboPlugin implements EventListener {
     public void onEnable() {
         INSTANCE = this;
         Emulator.getPluginManager().registerEvents(this, this);
-
         if (Emulator.isReady) {
             checkDatabase();
             checkPluginDB();
@@ -67,7 +66,6 @@ public class Main extends HabboPlugin implements EventListener {
         checkPluginDB();
         loadAll();
 
-        // Incoming replace
         final PacketManager packetManager = Emulator.getGameServer().getPacketManager();
         Field f = null;
         THashMap<Integer, Class<? extends MessageHandler>> incoming = null;
@@ -83,12 +81,10 @@ public class Main extends HabboPlugin implements EventListener {
             LOGGER.error(e.getMessage());
         }
 
-        // Furnidata command
         final ICallable callable1 = (ICallable)new FurnitureClickedEvent();
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(99), callable1);
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(210), callable1);
 
-        /// Websocket
         WebSocketManager.Init();
         WebSocketManager.getInstance().initializePipeline();
         WebSocketManager.getInstance().connect();

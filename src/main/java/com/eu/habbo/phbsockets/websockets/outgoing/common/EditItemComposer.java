@@ -1,8 +1,11 @@
 package com.eu.habbo.phbsockets.websockets.outgoing.common;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.phbsockets.Main;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
 import com.google.gson.JsonPrimitive;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,8 +14,10 @@ import java.sql.SQLException;
 
 public class EditItemComposer extends OutgoingWebMessage {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(EditItemComposer.class);
+
     public EditItemComposer(Integer id) {
-        super("editar_item");
+        super("edit_item");
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT * FROM items_base WHERE id = ?")) {
             statement.setInt(1, id);
@@ -46,8 +51,7 @@ public class EditItemComposer extends OutgoingWebMessage {
                 }
             }
         } catch (SQLException e) {
-            Emulator.getLogging().logSQLException(e);
-            return;
+            LOGGER.error(e.getMessage());
         }
     }
 }

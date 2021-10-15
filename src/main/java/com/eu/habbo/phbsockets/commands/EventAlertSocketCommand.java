@@ -33,7 +33,7 @@ public class EventAlertSocketCommand extends Command
             gameClient.getHabbo().getHabboInfo().getCurrentRoom().setState(RoomState.OPEN);
         }
 
-        PHBWebSocket.sendWSForAllEvent(new EventAlertComposer(roomName.replace("\"", "'"), user, gameClient.getHabbo().getHabboInfo().getLook(), roomid), roomid);
+        PHBWebSocket.sendWSForAllEvent(new EventAlertComposer(roomName.replace("\"", "'"), user, gameClient.getHabbo().getHabboInfo().getId(), gameClient.getHabbo().getHabboInfo().getLook(), roomid), roomid);
 
         if(Integer.valueOf(Emulator.getConfig().getValue("phbsockets.eventalert.closeroom.enabled")) == 1) {
             Emulator.getThreading().run(() -> {

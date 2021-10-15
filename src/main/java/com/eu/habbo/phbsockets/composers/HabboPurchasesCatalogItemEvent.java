@@ -35,7 +35,6 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
         for (Item s : event.catalogItem.getBaseItems()) {
             Item itembuy = Emulator.getGameEnvironment().getItemManager().getItem(s.getId());
             if (itembuy != null) {
-                // Websocket
                 if(itembuy.getInteractionType().getType() == InteractionWebsocket.class){
                     PHBWebSocket.sendWSForUser(new CatalogWebsocketComposer(itembuy.getId(), itembuy.getName(), itembuy.getFullName(), itembuy.getCustomParams(), event.habbo.getHabboInfo().getId()), event.habbo);
                 }

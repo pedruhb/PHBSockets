@@ -68,7 +68,7 @@ public class AddVideoYoutubeTvCommand extends Command {
                 con.disconnect();
             if(title != null && videoId != null && channel != null) {
                 try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                     PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_youtubetv` (`user_id`, `video_id`, `video_titulo`, `video_canal`) VALUES (?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                     PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_youtubetv` (`user_id`, `video_id`, `video_title`, `video_channel`) VALUES (?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
                     pstmt.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
                     pstmt.setString(2, videoId.replace("\"", ""));
                     pstmt.setString(3, title.replace("\"", ""));

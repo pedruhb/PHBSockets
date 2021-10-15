@@ -17,32 +17,32 @@ public class MentionSystem {
         Integer roomid = event.habbo.getHabboInfo().getCurrentRoom().getId();
 
         /// Respoder menção.
-        if (event.habbo.getHabboStats().cache.contains("respondermencao")) {
-            Habbo habbo2 = Emulator.getGameEnvironment().getHabboManager().getHabbo(event.habbo.getHabboStats().cache.get("respondermencao").toString());
+        if (event.habbo.getHabboStats().cache.contains("replymention")) {
+            Habbo habbo2 = Emulator.getGameEnvironment().getHabboManager().getHabbo(event.habbo.getHabboStats().cache.get("replymention").toString());
             if (habbo2 != null) {
 
-                PHBWebSocket.sendWSForUser(new MentionComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer, roomid), habbo2);
+                PHBWebSocket.sendWSForUser(new MentionComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer, event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getLook(), roomid), habbo2);
 
                 event.habbo.whisper(Emulator.getTexts().getValue("phbsockets.mention.replied").replace("%username%", habbo2.getHabboInfo().getUsername()));
                 event.setCancelled(true);
                 event.habbo.talk("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, event.chatMessage.getBubble());
-                event.habbo.getHabboStats().cache.remove("respondermencao");
+                event.habbo.getHabboStats().cache.remove("replymention");
 
             } else {
                 event.habbo.whisper(Emulator.getTexts().getValue("phbsockets.mention.invaliduser"));
             }
-            event.habbo.getHabboStats().cache.remove("respondermencao");
+            event.habbo.getHabboStats().cache.remove("replymention");
         }
 
         /// Sistema de menção
-        if (mensagem.length() > 3 && !event.habbo.getHabboStats().cache.contains("respondermencao")) {
+        if (mensagem.length() > 3 && !event.habbo.getHabboStats().cache.contains("replymention")) {
 
             if (mensagem.startsWith("@")) {
 
                 String mensagemCortada = mensagem.substring(1);
                 String[] mensagemsplitada = mensagemCortada.split(" ");
                 String para = mensagemsplitada[0];
-                OutgoingWebMessage enviar = new MentionComposer(mensagem, fromPlayer, roomid);
+                OutgoingWebMessage enviar = new MentionComposer(mensagem, fromPlayer, event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getLook(), roomid);
 
                 /// @everyone
                 if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_everyone").setting == PermissionSetting.ALLOWED && para.equalsIgnoreCase("everyone")) {

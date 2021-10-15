@@ -32,7 +32,7 @@ public class YoutubeTVPlaylistManagerCommand extends Command
                 statement.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
                 try (ResultSet set = statement.executeQuery()) {
                     while (set.next()) {
-                        message.append("ID: "+set.getInt("id")+ "   -   "+set.getString("video_titulo")).append("\r");
+                        message.append("ID: "+set.getInt("id")+ "   -   "+set.getString("video_title")).append("\r");
                     }
                 }
                 message.append("\r"+ Emulator.getTexts().getValue("commands.text.cmd_managetv.howremove"));

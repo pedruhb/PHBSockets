@@ -17,7 +17,7 @@ public class ReplyUser extends IncomingWebMessage<ReplyUser.JSONResponderUser> {
     @Override
     public void handle(WebSocketClient client, JSONResponderUser message) {
 
-        OutgoingWebMessage enviar = new MentionComposer("@"+message.username+" "+message.text, client.getHabbo().getHabboInfo().getUsername(),client.getHabbo().getRoomUnit().getId());
+        OutgoingWebMessage enviar = new MentionComposer("@"+message.username+" "+message.text, client.getHabbo().getHabboInfo().getUsername(), client.getHabbo().getHabboInfo().getId(), client.getHabbo().getHabboInfo().getLook(), client.getHabbo().getRoomUnit().getId());
 
         Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(message.username);
 

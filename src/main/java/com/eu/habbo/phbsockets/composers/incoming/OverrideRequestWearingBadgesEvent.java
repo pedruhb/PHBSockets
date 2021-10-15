@@ -32,7 +32,7 @@ public class OverrideRequestWearingBadgesEvent extends MessageHandler {
                 Boolean isme = false;
                 if (this.client.getHabbo().getHabboInfo().getId() == habbo.getHabboInfo().getId())
                     isme = true;
-                PHBWebSocket.sendWSForUser(new UserClickEvent(habbo.getHabboInfo().getUsername(), habbo.getHabboInfo().getGender().toString(), isme), this.client.getHabbo());
+                PHBWebSocket.sendWSForUser(new UserClickEvent(habbo.getHabboInfo().getUsername(), habbo.getHabboInfo().getId(), habbo.getHabboInfo().getLook(), habbo.getHabboInfo().getGender().toString(), isme), this.client.getHabbo());
             }
         }
     }

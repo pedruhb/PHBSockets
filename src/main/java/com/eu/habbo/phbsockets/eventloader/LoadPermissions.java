@@ -39,26 +39,19 @@ public class LoadPermissions {
         reloadPermissions = registerPermission("acc_override_sex", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_disablesex", "'0', '1', '2'", "2", reloadPermissions);
 
-
-        if (reloadPermissions)
-        {
+        if (reloadPermissions) {
             Emulator.getGameEnvironment().getPermissionsManager().reload();
         }
     }
 
-    private static boolean registerPermission(String name, String options, String defaultValue, boolean defaultReturn)
-    {
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection())
-        {
-            try (PreparedStatement statement = connection.prepareStatement("ALTER TABLE  `permissions` ADD  `" + name +"` ENUM(  " + options + " ) NOT NULL DEFAULT  '" + defaultValue + "'"))
-            {
+    private static boolean registerPermission(String name, String options, String defaultValue, boolean defaultReturn) {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
+            try (PreparedStatement statement = connection.prepareStatement("ALTER TABLE  `permissions` ADD  `" + name + "` ENUM(  " + options + " ) NOT NULL DEFAULT  '" + defaultValue + "'")) {
                 statement.execute();
                 return true;
             }
+        } catch (SQLException e) {
         }
-        catch (SQLException e)
-        {}
         return defaultReturn;
     }
-
 }
