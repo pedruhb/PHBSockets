@@ -6,7 +6,7 @@ Before using the plugin, you must insert a record in the emulator_settings table
 - EN for install english texts or PT for install portuguese texts.
 
 # How to install Websocket Client
-.....
+coming soon...
 
 # Support 
 In case of problems, please contact me directly.
