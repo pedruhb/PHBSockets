@@ -1,6 +1,7 @@
 package com.eu.habbo.phbsockets.websockets;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.phbsockets.Main;
 import com.eu.habbo.phbsockets.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbsockets.websockets.clients.WebSocketClientManager;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.PingComposer;
@@ -12,11 +13,16 @@ import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
 import io.netty.handler.codec.http.websocketx.WebSocketFrame;
 import io.netty.handler.timeout.IdleState;
 import io.netty.handler.timeout.IdleStateEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 
 @ChannelHandler.Sharable
 public class WebSocketMessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(WebSocketMessageHandler.class);
+
     @Override
     public void channelInactive(ChannelHandlerContext ctx) {
         ctx.channel().close();
@@ -45,7 +51,7 @@ public class WebSocketMessageHandler extends SimpleChannelInboundHandler<WebSock
                 WebSocketChannelReadRunnable handler = new WebSocketChannelReadRunnable(ctx, message.text());
                 handler.run();
             } catch (Exception e) {
-                Emulator.getLogging().logErrorLine(e);
+                LOGGER.error(e.getMessage());
             }
         }
     }

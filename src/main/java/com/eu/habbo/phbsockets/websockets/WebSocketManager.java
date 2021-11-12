@@ -14,10 +14,13 @@ import io.netty.handler.codec.http.HttpServerCodec;
 import io.netty.handler.codec.http.websocketx.WebSocketServerProtocolHandler;
 import io.netty.handler.ssl.SslContext;
 import io.netty.handler.timeout.IdleStateHandler;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class WebSocketManager extends Server {
-    public static WebSocketManager instance;
 
+    public static WebSocketManager instance;
+    private static final Logger LOGGER = LoggerFactory.getLogger(WebSocketManager.class);
     private final WebSocketClientManager clientManager;
     private final THashMap<String, Class<? extends IncomingWebMessage>> incomingMessages;
     private final SslContext context;
@@ -36,7 +39,7 @@ public class WebSocketManager extends Server {
         try {
             instance = new WebSocketManager();
         } catch (Exception e) {
-            e.printStackTrace();
+            LOGGER.error(e.getMessage());
         }
     }
 
@@ -64,17 +67,17 @@ public class WebSocketManager extends Server {
         this.registerMessage("pong", PongEvent.class);
         this.registerMessage("edit_tv", EditTVEvent.class);
         this.registerMessage("move_avatar", MoveAvatarEvent.class);
-        this.registerMessage("responder_mencao", ReplyMention.class);
-        this.registerMessage("ir_quarto", GoToRoomCommand.class);
-        this.registerMessage("responder_user", ReplyUser.class);
-        this.registerMessage("user_sexo", SexCommand.class);
+        this.registerMessage("reply_mention", ReplyMention.class);
+        this.registerMessage("go_room", GoToRoomCommand.class);
+        this.registerMessage("reply_user", ReplyUser.class);
+        this.registerMessage("user_sex", SexCommand.class);
         this.registerMessage("user_slime", SlimeCommand.class);
-        this.registerMessage("user_abracar", HugCommand.class);
-        this.registerMessage("user_beijar", KissCommand.class);
-        this.registerMessage("user_explodir", NukeUser.class);
-        this.registerMessage("user_empurrar", PushCommand.class);
-        this.registerMessage("user_puxar", PullCommand.class);
-        this.registerMessage("editar_item", EditItemCommand.class);
+        this.registerMessage("user_hug", HugCommand.class);
+        this.registerMessage("user_kiss", KissCommand.class);
+        this.registerMessage("user_bomb", NukeUser.class);
+        this.registerMessage("user_push", PushCommand.class);
+        this.registerMessage("user_pull", PullCommand.class);
+        this.registerMessage("save_item", EditItemCommand.class);
         this.registerMessage("enable", EnableCommand.class);
         }
 
@@ -91,7 +94,7 @@ public class WebSocketManager extends Server {
             try {
                 instance = new WebSocketManager();
             } catch (Exception e) {
-                Emulator.getLogging().logErrorLine(e.getMessage());
+                LOGGER.error(e.getMessage());
             }
         }
         return instance;

@@ -15,6 +15,5 @@ public abstract class IncomingWebMessage<T> {
     public static class JSONIncomingEvent {
         public String header;
         public JsonObject data;
-
     }
 }

@@ -4,9 +4,12 @@ import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.phbsockets.utils.JsonFactory;
 import com.eu.habbo.phbsockets.utils.UtilityMethods;
+import com.eu.habbo.phbsockets.websockets.WebSocketManager;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
 import io.netty.channel.Channel;
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Instance of WebSocketClient maintains the relationship between a connection
@@ -16,6 +19,7 @@ public class WebSocketClient {
     private final Channel channel;
     private Habbo habbo;
     private boolean isAuthenticated;
+    private static final Logger LOGGER = LoggerFactory.getLogger(WebSocketManager.class);
 
     public WebSocketClient(Channel channel) {
         this.channel = channel;
@@ -64,7 +68,7 @@ public class WebSocketClient {
             this.channel.close();
             this.habbo = null;
         } catch (Exception e) {
-            Emulator.getLogging().logErrorLine(e);
+            LOGGER.error(e.getMessage());
         }
     }
 

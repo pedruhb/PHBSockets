@@ -87,8 +87,6 @@ public class WebSocketClientManager {
         return null;
     }
 
-
-
     public boolean containsHabbo(Integer id) {
         if (!this.clients.isEmpty()) {
             for (WebSocketClient client : this.clients.values()) {

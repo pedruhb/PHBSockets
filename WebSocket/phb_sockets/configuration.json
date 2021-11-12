@@ -1,0 +1,49 @@
+{
+    "debug": true,
+    "website_url": "https://pt.hubbiz.biz",
+    "websocket_url": "wss://wss.hubbiz.biz:8443",
+    "functions": {
+        "walk_with_keys": true,
+        "interaction_user_menu": true,
+        "eventalert": {
+            "avatar_image": "https://habbo.city/habbo-imaging/avatarimage?figure=%figure%&headonly=1&head_direction=4",
+            "image": "https://i.imgur.com/Pxt6LY2.png"
+        }
+    },
+    "texts": {
+        "debug": {
+            "types": {
+                "event": "EVENT",
+                "info": "INFO",
+                "error": "ERROR",
+                "incoming": "INCOMING",
+                "outgoing": "OUTGOING"
+            },
+            "connected": "The connection to the Websocket server has been opened.",
+            "disconnected": "The connection to the Websocket server has been closed."
+        },
+        "mention": {
+            "closeall": "Close All",
+            "you": "You"
+        },
+        "eventalert": {
+            "title": "Um evento está acontecendo!",
+            "subtitle": "To disable/enable nitro use :nitrar",
+            "close": "Close",
+            "go": "Go!"
+        },
+        "youtubetv": {
+            "select": "Select a video to watch",
+            "play": "Play video"
+        },
+        "interactionMenu": {
+            "kiss": "Kiss %username%",
+            "hug": "Hug %username%",
+            "slime": "Throw slime on %username%",
+            "pull": "Pull %username%",
+            "push": "Push %username%",
+            "bomb": "Explode %username%",
+            "sex": "Sex with %username%"
+        }
+    }
+}
