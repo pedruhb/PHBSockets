@@ -331,7 +331,7 @@ try {
     }
 
     function VideoCommand(data) {
-        switch (data.tipo) {
+        switch (data.type) {
             case "youtube":
                 OpenYoutubeVideoCommand(data);
                 break;
@@ -348,7 +348,7 @@ try {
                 OpenFacebookVideoCommand(data);
                 break;
             default:
-                console.log(`Video provider not found: ${data.tipo}`);
+                console.log(`Video provider not found: ${data.type}`);
                 break;
         }
     }
