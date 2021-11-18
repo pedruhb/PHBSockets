@@ -47,7 +47,7 @@ try {
             case "ping":
                 PongCommand();
                 break;
-            case "mencao":
+            case "mention":
                 MentionCommand(evtParsed.data);
                 break;
             case "event_alert":
@@ -192,7 +192,7 @@ try {
 
     /* Commands */
     function KissUserCommand(username) {
-        sendMessage({ header: "user_beijar", data: { "username": username } });
+        sendMessage({ header: "user_kiss", data: { "username": username } });
     }
 
     function SlimeUserCommand(username) {
@@ -200,23 +200,23 @@ try {
     }
 
     function PullUserCommand(username) {
-        sendMessage({ header: "user_puxar", data: { "username": username } });
+        sendMessage({ header: "user_pull", data: { "username": username } });
     }
 
     function PushUserCommand(username) {
-        sendMessage({ header: "user_empurrar", data: { "username": username } });
+        sendMessage({ header: "user_push", data: { "username": username } });
     }
 
     function HugUserCommand(username) {
-        sendMessage({ header: "user_abracar", data: { "username": username } });
+        sendMessage({ header: "user_hug", data: { "username": username } });
     }
 
     function BombUserCommand(username) {
-        sendMessage({ header: "user_explodir", data: { "username": username } });
+        sendMessage({ header: "user_bomb", data: { "username": username } });
     }
 
     function SexUserCommand(username) {
-        sendMessage({ header: "user_sexo", data: { "username": username } });
+        sendMessage({ header: "user_sex", data: { "username": username } });
     }
 
     function AuthenticatorCommand() {
@@ -327,7 +327,7 @@ try {
     }
 
     function GoToRoomCommand(id) {
-        sendMessage({ header: "ir_quarto", data: { "roomid": id } });
+        sendMessage({ header: "go_room", data: { "roomid": id } });
     }
 
     function VideoCommand(data) {
@@ -807,7 +807,7 @@ try {
     }
 
     function replyMention(username) {
-        sendMessage({ header: "responder_mencao", data: { "user": username } });
+        sendMessage({ header: "reply_mention", data: { "user": username } });
     }
 
     function hideMention(id) {
