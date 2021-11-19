@@ -745,13 +745,13 @@ try {
         ntf3.id = "ntf3";
         Username = document.createElement("u");
         Username.style.textDecoration = "none";
-        Username.innerText = myUsername == data.remetente ? PHBSettings.texts.mention.you : data.remetente;
+        Username.innerText = myUsername == data.username ? PHBSettings.texts.mention.you : data.username;
         ntf3.appendChild(Username);
         ntf1.appendChild(ntf3);
         Mention.appendChild(ntf1);
         ntf4 = document.createElement("div");
         ntf4.id = "ntf4";
-        ntf4.innerText = data.mensagem;
+        ntf4.innerText = data.message;
         Mention.appendChild(ntf4);
         HideNotif = document.createElement("div");
         HideNotif.style.height = "18px";
@@ -765,7 +765,7 @@ try {
         Mention.appendChild(HideNotif);
         Follow = document.createElement("div");
         Follow.id = "ntf5";
-        if (myUsername == data.remetente)
+        if (myUsername == data.username)
             Follow.style.display = "none";
         Follow.style.right = "49px";
         Follow.style.height = "18px";
@@ -776,10 +776,10 @@ try {
         Follow.appendChild(ntf8);
         Mention.appendChild(Follow);
         Reply = document.createElement("div");
-        if (myUsername == data.remetente)
+        if (myUsername == data.username)
             Reply.style.display = "none";
         Reply.id = "ntf9";
-        Reply.setAttribute('onclick', `replyMention(${data.remetente});hideMention(${MentionCount})`);
+        Reply.setAttribute('onclick', `replyMention(${data.username});hideMention(${MentionCount})`);
         ntf10 = document.createElement("div");
         ntf10.id = "ntf10";
         Reply.appendChild(ntf10);
