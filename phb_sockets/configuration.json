@@ -43,7 +43,8 @@
             "pull": "Pull %username%",
             "push": "Push %username%",
             "bomb": "Explode %username%",
-            "sex": "Sex with %username%"
+            "sex": "Sex with %username%",
+            "enable": "Enable staff"
         }
     }
 }

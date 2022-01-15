@@ -12,8 +12,6 @@ public class ReplyMention extends IncomingWebMessage<ReplyMention.JSONResponderM
 
     @Override
     public void handle(WebSocketClient client, JSONResponderMencao message) {
-        if(!client.getHabbo().getRoomUnit().getRoom().hasRights(client.getHabbo()))
-            return;
         if (client.getHabbo() != null) {
             client.getHabbo().getHabboStats().cache.put("replymention", message.user);
             client.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.mention.reply").replace("%username%",  message.user));

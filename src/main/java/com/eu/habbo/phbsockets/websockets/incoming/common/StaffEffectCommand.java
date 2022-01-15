@@ -15,7 +15,10 @@ public class StaffEffectCommand extends IncomingWebMessage<StaffEffectCommand.Js
         if(client.getHabbo().getHabboInfo().getCurrentRoom() == null)
             return;
 
-       client.getHabbo().getHabboInfo().getCurrentRoom().giveEffect(client.getHabbo(), client.getHabbo().getHabboInfo().getRank().getRoomEffect(), -1);
+        if(client.getHabbo().getRoomUnit().getEffectId() == client.getHabbo().getHabboInfo().getRank().getRoomEffect())
+            client.getHabbo().getHabboInfo().getCurrentRoom().giveEffect(client.getHabbo(),0, -1);
+        else
+            client.getHabbo().getHabboInfo().getCurrentRoom().giveEffect(client.getHabbo(), client.getHabbo().getHabboInfo().getRank().getRoomEffect(), -1);
 
     }
 

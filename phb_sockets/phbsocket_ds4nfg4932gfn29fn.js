@@ -9,7 +9,7 @@ try {
     /* Global Variables */
     var PHBSettings = {};
     var UserMenu;
-    var myUsername;
+    var myAccount = {};
 
     /* Websocket Connection */
     function connectPHBSockets() {
@@ -62,7 +62,7 @@ try {
             case "userclick":
                 UserInteractionCommand(evtParsed.data);
                 break;
-            case "image_phb":
+            case "image":
                 ImageCommand(evtParsed.data);
                 break;
             case "entryroom":
@@ -80,6 +80,9 @@ try {
                 break;
             case "youtube_music":
                 OpenYoutubeMusic(evtParsed.data);
+                break;
+            case "edit_item":
+                OpenEditItemCommand(evtParsed.data);
                 break;
             default:
                 console.log(`[${PHBSettings.texts.debug.types.error}] Unhandled incoming => ${evt.data}`);
@@ -218,6 +221,10 @@ try {
     function SexUserCommand(username) {
         sendMessage({ header: "user_sex", data: { "username": username } });
     }
+	
+	function EnableCommand(){
+		sendMessage({ header: "staff_effect", data: { } });
+	}
 
     function AuthenticatorCommand() {
         log(`[${PHBSettings.texts.debug.types.info}] ${PHBSettings.texts.debug.connected}`);
@@ -229,7 +236,7 @@ try {
     }
 
     function HelloWorldCommand(data) {
-        myUsername = data.username;
+        myAccount = data;
     }
 
     function EventAlertCommand(data) {
@@ -256,14 +263,14 @@ try {
 
         Hotel18 = document.createElement("div");
         Hotel18.id = "hotel18";
-        Hotel18.innerText = data.usuario;
+        Hotel18.innerText = data.username;
         AlerteBody.appendChild(Hotel18);
 
         Hotel19 = document.createElement("div");
         Hotel19.id = "hotel19";
         ImageAvatar = document.createElement("img");
         ImageAvatar.style.marginTop = "15px";
-        ImageAvatar.src = String(PHBSettings.functions.eventalert.avatar_image).replace("%figure%", data.user_look);
+        ImageAvatar.src = String(PHBSettings.functions.eventalert.avatar_image).replace("%figure%", data.userlook);
         Hotel19.appendChild(ImageAvatar);
         AlerteBody.appendChild(Hotel19);
 
@@ -277,7 +284,7 @@ try {
 
         Hotel21 = document.createElement("div");
         Hotel21.id = "hotel21";
-        Hotel21.innerText = data.evento;
+        Hotel21.innerText = data.room_name;
         AlerteBody.appendChild(Hotel21);
 
         Hotel22 = document.createElement("div");
@@ -299,7 +306,7 @@ try {
 
         GoButton = document.createElement("div");
         GoButton.onclick = function () {
-            GoToRoomCommand(data.roomid);
+            GoToRoomCommand(data.room_id);
             var n = $(".hotelalerte");
             n.animate({ left: "-700px" }), setTimeout(function () { n.fadeOut(500).remove() }, 1500);
         };
@@ -677,7 +684,29 @@ try {
         TooltipSex.appendChild(SexText);
         UserSex.appendChild(TooltipSex);
         ButtonsPHB.appendChild(UserSex);
-
+		
+		if(myAccount.rank_effect != 0){
+			/* Effect Button */
+			UserEffect = document.createElement("div");
+			UserEffect.id = "user_enable";
+			UserEffect.classList.add("button");
+			UserEffect.onclick = function () { EnableCommand() };
+			IconEnable = document.createElement("div");
+			IconEnable.classList.add("icon");
+			IconEnable.classList.add("enable");
+			UserEffect.appendChild(IconEnable);
+			TooltipSex = document.createElement("div");
+			TooltipSex.classList.add("tooltip");
+			EnableArrow = document.createElement("div");
+			EnableArrow.classList.add("arrow");
+			TooltipSex.appendChild(EnableArrow);
+			EnableText = document.createElement("div");
+			EnableText.innerText = String(PHBSettings.texts.interactionMenu.enable);
+			TooltipSex.appendChild(EnableText);
+			UserEffect.appendChild(TooltipSex);
+			ButtonsPHB.appendChild(UserEffect);
+		}
+		
         document.getElementById("PHBPluginUserInteractionMenu").innerHTML = "";
         document.getElementById("PHBPluginUserInteractionMenu").appendChild(ButtonsPHB);
     }
@@ -706,7 +735,7 @@ try {
         ImgTag = document.createElement("img");
         ImgTag.style.maxHeight = "800px";
         ImgTag.style.maxWidth = "500px";
-        ImgTag.src = data.link;
+        ImgTag.src = data.url;
         ImageContainer.appendChild(ImgTag);
         document.getElementById("PHBPlugin-ImageContainer").appendChild(ImageContainer);
         $("#PHBImgContainer").draggable({ containment: "window" });
@@ -745,7 +774,7 @@ try {
         ntf3.id = "ntf3";
         Username = document.createElement("u");
         Username.style.textDecoration = "none";
-        Username.innerText = myUsername == data.username ? PHBSettings.texts.mention.you : data.username;
+        Username.innerText = myAccount.username == data.username ? PHBSettings.texts.mention.you : data.username;
         ntf3.appendChild(Username);
         ntf1.appendChild(ntf3);
         Mention.appendChild(ntf1);
@@ -765,21 +794,21 @@ try {
         Mention.appendChild(HideNotif);
         Follow = document.createElement("div");
         Follow.id = "ntf5";
-        if (myUsername == data.username)
+        if (myAccount.username == data.username)
             Follow.style.display = "none";
         Follow.style.right = "49px";
         Follow.style.height = "18px";
         Follow.style.width = "3px";
-        Follow.setAttribute('onclick', `GoToRoomCommand(${data.quarto});hideMention(${MentionCount})`);
+        Follow.setAttribute('onclick', `GoToRoomCommand(${data.roomid});hideMention(${MentionCount})`);
         ntf8 = document.createElement("div");
         ntf8.id = "ntf8";
         Follow.appendChild(ntf8);
         Mention.appendChild(Follow);
         Reply = document.createElement("div");
-        if (myUsername == data.username)
+        if (myAccount.username == data.username)
             Reply.style.display = "none";
         Reply.id = "ntf9";
-        Reply.setAttribute('onclick', `replyMention(${data.username});hideMention(${MentionCount})`);
+        Reply.setAttribute('onclick', `replyMention("${data.username}");hideMention(${MentionCount})`);
         ntf10 = document.createElement("div");
         ntf10.id = "ntf10";
         Reply.appendChild(ntf10);
@@ -1061,11 +1090,92 @@ try {
         IframeTag.width = 350;
         IframeTag.height = 100;
         IframeTag.frameborder = 0;
-        IframeTag.src = `https://www.youtube.com/embed/${data.id}?autoplay=1&origin=${location.hostname}`;
+        IframeTag.src = `https://www.youtube.com/embed/${data.video_id}?autoplay=1&origin=${location.hostname}`;
         VideoContainer.appendChild(IframeTag);
         document.getElementById("PHBPlugin-YoutubePlayer").appendChild(VideoContainer);
         $("#PHBYTContainer").draggable({ containment: "window" });
     }
+
+    function checkselected(value) {
+        if (value == 1)
+            return "selected";
+    }
+
+    function SaveItem() {
+        event.preventDefault();
+        var form = document.forms.editaritem;
+        var elem = form.elements;
+        sendMessage({
+            header: "save_item",
+            data: {
+                "id": elem.id.value,
+                "sprite_id": elem.sprite_id.value,
+                "public_name": elem.public_name.value,
+                "item_name": elem.item_name.value,
+                "type": elem.type.value,
+                "width": elem.item_width.value,
+                "length": elem.item_length.value,
+                "stack_height": elem.stack_height.value,
+                "allow_stack": elem.allow_stack.value,
+                "allow_sit": elem.allow_sit.value,
+                "allow_lay": elem.allow_lay.value,
+                "allow_walk": elem.allow_walk.value,
+                "allow_gift": elem.allow_gift.value,
+                "allow_trade": elem.allow_trade.value,
+                "allow_recycle": elem.allow_recycle.value,
+                "allow_marketplace_sell": elem.allow_marketplace_sell.value,
+                "allow_inventory_stack": elem.allow_inventory_stack.value,
+                "interaction_type": elem.interaction_type.value,
+                "interaction_modes_count": elem.interaction_modes_count.value,
+                "vending_ids": elem.vending_ids.value,
+                "multiheight": elem.multiheight.value,
+                "customparams": elem.customparams.value,
+                "effect_id_male": elem.effect_id_male.value,
+                "effect_id_female": elem.effect_id_female.value,
+                "clothing_on_walk": elem.clothing_on_walk.value
+            }
+        });
+        RemoveEditItem();
+    }
+
+    function OpenEditItemCommand(baseitem) {
+        console.log("[SHOW EDIT ITEM MENU] " + baseitem.id);
+        document.getElementById("PHBPlugin-editItem").innerHTML = "<div class=\"illumina-box ui-draggable ui-draggable-handle\" style=\"z-index: 999; left: 631px; top: 304px;\" id=\"editaritem\"><div class=\"illumina-box-title\">&nbsp;</div><div id=\"removeEditar\" onclick=\"RemoveEditItem()\" class=\"illumina-button-close\"></div>" +
+            '<form name="editaritem" id="editaritem" onsubmit="return SaveItem()" method="post">' +
+            "id: <input type='number' name='id' value='" + baseitem.id + "' disabled>" +
+            "sprite_id: <input type='number' name='sprite_id' value='" + baseitem.sprite_id + "'>" +
+            "public_name: <input name='public_name' value='" + baseitem.public_name + "'>" +
+            "item_name: <input name='item_name' value='" + baseitem.item_name + "'>" +
+            "type: <input name='type' value='" + baseitem.type + "'>" +
+            "item_width: <input type='number' name='item_width' value='" + baseitem.width + "'>" +
+            "item_length: <input type='number' name='item_length' value='" + baseitem.length + "'>" +
+            "stack_height: <input name='stack_height' value='" + baseitem.stack_height + "'>" +
+            "allow_stack: <select name='allow_stack'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_stack) + ">1</option></select>" +
+            "allow_sit: <select name='allow_sit'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_sit) + ">1</option></select>" +
+            "allow_lay: <select name='allow_lay'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_lay) + ">1</option></select>" +
+            "allow_walk:  <select name='allow_walk'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_walk) + ">1</option></select>" +
+            "allow_gift: <select name='allow_gift'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_gift) + ">1</option></select>" +
+            "allow_trade: <select name='allow_trade'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_trade) + ">1</option></select>" +
+            "allow_recycle: <select name='allow_recycle'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_recycle) + ">1</option></select>" +
+            "allow_marketplace_sell: <select name='allow_marketplace_sell'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_marketplace_sell) + ">1</option></select>" +
+            "allow_inventory_stack: <select name='allow_inventory_stack'><option value='0'>0</option><option value='1' " + checkselected(baseitem.allow_inventory_stack) + ">1</option></select>" +
+            "interaction_type: <input name='interaction_type' value='" + baseitem.interaction_type + "'>" +
+            "interaction_modes_count: <input name='interaction_modes_count' value='" + baseitem.interaction_modes_count + "'>" +
+            "vending_ids: <input name='vending_ids' value='" + baseitem.vending_ids + "'>" +
+            "multiheight: <input name='multiheight' value='" + baseitem.multiheight + "'>" +
+            "customparams: <input name='customparams' value='" + baseitem.customparams + "'>" +
+            "effect_id_male: <input  type='number' name='effect_id_male' value='" + baseitem.effect_id_male + "'>" +
+            "effect_id_female: <input  type='number' name='effect_id_female' value='" + baseitem.effect_id_female + "'>" +
+            "clothing_on_walk: <input type='number' name='clothing_on_walk' value='" + baseitem.clothing_on_walk + "'>" +
+            "<br><button >Save</button><br></form>" +
+            "</div>";
+        $("#editaritem").draggable({ containment: "window" });
+    }
+
+    function RemoveEditItem() {
+        document.getElementById("PHBPlugin-editItem").innerHTML = "";
+    }
+
 } catch (ee) {
     console.log(ee);
 }
