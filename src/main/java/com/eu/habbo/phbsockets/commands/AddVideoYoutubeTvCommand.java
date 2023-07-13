@@ -24,7 +24,7 @@ public class AddVideoYoutubeTvCommand extends Command {
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {
 
-        if(Emulator.getConfig().getValue("phbsockets.youtube.apikey").length() < 5){
+        if (Emulator.getConfig().getValue("phbsockets.youtube.apikey").length() < 5) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.youtube.api.config"));
             return true;
         }
@@ -45,41 +45,50 @@ public class AddVideoYoutubeTvCommand extends Command {
         String videoId = null;
         String channel = null;
         try {
-            URL url = new URL("https://www.googleapis.com/youtube/v3/search?part=snippet&contentdetails&q="+VideoName+"&type=video&videoSyndicated=true&key="+Emulator.getConfig().getValue("phbplugin.cmd_youtube.apikey")+"&maxResults=1");
+            URL url = new URL("https://www.googleapis.com/youtube/v3/search?part=snippet&contentdetails&q=" + VideoName
+                    + "&type=video&videoSyndicated=true&key="
+                    + Emulator.getConfig().getValue("phbplugin.cmd_youtube.apikey") + "&maxResults=1");
             con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             con.connect();
             InputStream inStream = con.getInputStream();
             String jsonObtido = new Scanner(inStream, "UTF-8").useDelimiter("\\Z").next();
             JsonObject jsonObject = new Gson().fromJson(jsonObtido, JsonObject.class);
-            if(jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId") == null){
+            if (jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject()
+                    .get("videoId") == null) {
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.youtube.api.error"));
             } else {
-                 title = jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("title").toString();
-                 videoId = jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId").toString();
-                 channel = jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("channelTitle").toString();
+                title = jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject()
+                        .get("title").toString();
+                videoId = jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject()
+                        .get("videoId").toString();
+                channel = jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject()
+                        .get("channelTitle").toString();
             }
         } catch (Exception e) {
             e.printStackTrace();
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.youtube.api.error"));
-            return true;
         } finally {
             if (con != null)
                 con.disconnect();
-            if(title != null && videoId != null && channel != null) {
+            if (title != null && videoId != null && channel != null) {
                 try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-                     PreparedStatement pstmt = connection.prepareStatement("INSERT INTO `phbplugin_youtubetv` (`user_id`, `video_id`, `video_title`, `video_channel`) VALUES (?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
+                        PreparedStatement pstmt = connection.prepareStatement(
+                                "INSERT INTO `phbplugin_youtubetv` (`user_id`, `video_id`, `video_title`, `video_channel`) VALUES (?, ?, ?, ?);",
+                                Statement.RETURN_GENERATED_KEYS)) {
                     pstmt.setInt(1, gameClient.getHabbo().getHabboInfo().getId());
                     pstmt.setString(2, videoId.replace("\"", ""));
                     pstmt.setString(3, title.replace("\"", ""));
                     pstmt.setString(4, channel.replace("\"", ""));
                     pstmt.execute();
                 } catch (SQLException e) {
-                    Emulator.getLogging().logSQLException(e);
+                    System.out.println(e.getMessage());
                 }
-                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.cmd_addvideo.success").replace("%title%", title).replace("%channel%", channel));
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.cmd_addvideo.success")
+                        .replace("%title%", title).replace("%channel%", channel));
             }
-            return true;
         }
+
+        return true;
     }
 }

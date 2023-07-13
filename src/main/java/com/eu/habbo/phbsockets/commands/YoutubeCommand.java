@@ -24,7 +24,7 @@ public class YoutubeCommand extends Command {
     @Override
     public boolean handle(GameClient gameClient, String[] strings) throws Exception {
         final Room room = gameClient.getHabbo().getHabboInfo().getCurrentRoom();
-        if(Emulator.getConfig().getValue("phbsockets.youtube.apikey").length() < 5){
+        if (Emulator.getConfig().getValue("phbsockets.youtube.apikey").length() < 5) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.youtube.api.config"));
             return true;
         }
@@ -32,7 +32,7 @@ public class YoutubeCommand extends Command {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_youtube.error"));
             return true;
         }
-        if(!room.hasRights(gameClient.getHabbo())) {
+        if (!room.hasRights(gameClient.getHabbo())) {
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_roomvideo.owner"));
             return true;
         }
@@ -46,29 +46,41 @@ public class YoutubeCommand extends Command {
         }
         HttpURLConnection con = null;
         try {
-            URL url = new URL("https://www.googleapis.com/youtube/v3/search?part=snippet&contentdetails&q="+VideoName+"&type=video&videoSyndicated=true&key="+Emulator.getConfig().getValue("phbplugin.cmd_youtube.apikey")+"&maxResults=1");
+            URL url = new URL("https://www.googleapis.com/youtube/v3/search?part=snippet&contentdetails&q=" + VideoName
+                    + "&type=video&videoSyndicated=true&key="
+                    + Emulator.getConfig().getValue("phbplugin.cmd_youtube.apikey") + "&maxResults=1");
             con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");
             con.connect();
             InputStream inStream = con.getInputStream();
             String jsonObtido = new Scanner(inStream, "UTF-8").useDelimiter("\\Z").next();
             JsonObject jsonObject = new Gson().fromJson(jsonObtido, JsonObject.class);
-            if(jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId") == null){
+            if (jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject()
+                    .get("videoId") == null) {
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.youtube.api.error"));
             } else {
-                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_youtube.success").replace("%title%", jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet").getAsJsonObject().get("title").toString()));
+                gameClient.getHabbo()
+                        .whisper(Emulator.getTexts().getValue("commands.texts.cmd_youtube.success").replace("%title%",
+                                jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("snippet")
+                                        .getAsJsonObject().get("title").toString()));
                 for (Habbo habbo : gameClient.getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
-                    PHBWebSocket.sendWSForUser(new VideoComposer("youtube", jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsJsonObject().get("videoId").toString().replace("\"", "")), habbo);
+                    PHBWebSocket
+                            .sendWSForUser(
+                                    new VideoComposer("youtube",
+                                            jsonObject.getAsJsonArray("items").get(0).getAsJsonObject().get("id")
+                                                    .getAsJsonObject().get("videoId").toString().replace("\"", "")),
+                                    habbo);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.youtube.api.error"));
-            return true;
         } finally {
             if (con != null)
                 con.disconnect();
-            return true;
         }
+
+        return true;
+
     }
 }

@@ -1,7 +1,6 @@
 package com.eu.habbo.phbsockets.composers;
 
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.catalog.CatalogItem;
 import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboBadge;
@@ -17,20 +16,13 @@ import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
 import gnu.trove.set.hash.THashSet;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.util.List;
 
 public class HabboPurchasesCatalogItemEvent implements EventListener {
-    private static final Logger LOGGER = LoggerFactory.getLogger(HabboPurchasesCatalogItemEvent.class);
 
     @EventHandler
     public static void PurchasesItem(UserCatalogItemPurchasedEvent event) throws Exception
     {
         THashSet<HabboItem> itemsList = event.itemsList;
-        CatalogItem items = event.catalogItem;
-        List<String> badgesList = event.badges;
 
         for (Item s : event.catalogItem.getBaseItems()) {
             Item itembuy = Emulator.getGameEnvironment().getItemManager().getItem(s.getId());
@@ -74,7 +66,7 @@ public class HabboPurchasesCatalogItemEvent implements EventListener {
                     } else {
                         repeat = false;
                     }
-                    BadgesComponent.deleteBadge(username, badge);
+                    BadgesComponent.deleteBadge(habbo.getHabboInfo().getId(), badge);
                 }
             }});
     }

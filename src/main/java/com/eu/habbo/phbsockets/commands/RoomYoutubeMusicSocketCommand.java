@@ -64,11 +64,11 @@ public class RoomYoutubeMusicSocketCommand extends Command {
         } catch (Exception e) {
             e.printStackTrace();
             gameClient.getHabbo().whisper(Emulator.getTexts().getValue("phbsockets.youtube.api.error"));
-            return true;
         } finally {
             if (con != null)
                 con.disconnect();
-            return true;
         }
+
+        return true;
     }
 }

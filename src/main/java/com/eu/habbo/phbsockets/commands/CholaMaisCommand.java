@@ -1,6 +1,5 @@
 package com.eu.habbo.phbsockets.commands;
 
-import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;

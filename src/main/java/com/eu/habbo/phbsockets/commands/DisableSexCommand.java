@@ -1,4 +1,4 @@
-package com.eu.habbo.phbplugin.commands;
+package com.eu.habbo.phbsockets.commands;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
@@ -38,7 +38,7 @@ public class DisableSexCommand extends Command
             pstmt.setInt(2, gameClient.getHabbo().getHabboInfo().getId());
             pstmt.execute();
         } catch (SQLException e) {
-            Emulator.getLogging().logSQLException(e);
+            System.out.println(e.getMessage());
         }
 
         return true;

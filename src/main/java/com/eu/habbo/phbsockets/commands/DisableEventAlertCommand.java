@@ -36,7 +36,7 @@ public class DisableEventAlertCommand extends Command
             pstmt.setInt(2, gameClient.getHabbo().getHabboInfo().getId());
             pstmt.execute();
         } catch (SQLException e) {
-            Emulator.getLogging().logSQLException(e);
+            System.out.println(e.getMessage());
         }
 
         return true;

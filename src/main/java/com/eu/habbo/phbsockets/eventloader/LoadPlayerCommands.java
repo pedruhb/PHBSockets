@@ -2,7 +2,7 @@ package com.eu.habbo.phbsockets.eventloader;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
-import com.eu.habbo.phbplugin.commands.DisableSexCommand;
+import com.eu.habbo.phbsockets.commands.DisableSexCommand;
 import com.eu.habbo.phbsockets.Main;
 import com.eu.habbo.phbsockets.commands.*;
 import org.slf4j.Logger;
