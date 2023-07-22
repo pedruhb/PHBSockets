@@ -20,7 +20,6 @@ import com.eu.habbo.phbsockets.websockets.outgoing.common.*;
 import com.eu.habbo.phbsockets.wireds.effects.WiredEffectOpenIframe;
 import com.eu.habbo.phbsockets.wireds.effects.WiredEffectOpenNewTab;
 import com.eu.habbo.phbsockets.wireds.effects.WiredEffectSendUserVideoImage;
-import com.eu.habbo.phbsockets.wireds.effects.WiredEffectShowRoomMessage;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
