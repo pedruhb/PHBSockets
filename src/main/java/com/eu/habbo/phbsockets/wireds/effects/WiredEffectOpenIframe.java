@@ -5,13 +5,14 @@ import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.items.Item;
 import com.eu.habbo.habbohotel.items.interactions.InteractionWiredEffect;
 import com.eu.habbo.habbohotel.items.interactions.InteractionWiredTrigger;
+import com.eu.habbo.habbohotel.items.interactions.wired.WiredSettings;
 import com.eu.habbo.habbohotel.permissions.Permission;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomUnit;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.wired.WiredEffectType;
-import com.eu.habbo.messages.ClientMessage;
 import com.eu.habbo.messages.ServerMessage;
+import com.eu.habbo.messages.incoming.wired.WiredSaveException;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.OpenUrlComposer;
 import com.eu.habbo.phbsockets.wireds.WiredHandler;
@@ -50,15 +51,16 @@ public class WiredEffectOpenIframe extends InteractionWiredEffect {
 
         if (this.requiresTriggeringUser()) {
             List<Integer> invalidTriggers = new ArrayList<>();
-            room.getRoomSpecialTypes().getTriggers(this.getX(), this.getY()).forEach(new TObjectProcedure<InteractionWiredTrigger>() {
-                @Override
-                public boolean execute(InteractionWiredTrigger object) {
-                    if (!object.isTriggeredByRoomUnit()) {
-                        invalidTriggers.add(object.getBaseItem().getSpriteId());
-                    }
-                    return true;
-                }
-            });
+            room.getRoomSpecialTypes().getTriggers(this.getX(), this.getY())
+                    .forEach(new TObjectProcedure<InteractionWiredTrigger>() {
+                        @Override
+                        public boolean execute(InteractionWiredTrigger object) {
+                            if (!object.isTriggeredByRoomUnit()) {
+                                invalidTriggers.add(object.getBaseItem().getSpriteId());
+                            }
+                            return true;
+                        }
+                    });
             message.appendInt(invalidTriggers.size());
             for (Integer i : invalidTriggers) {
                 message.appendInt(i);
@@ -69,22 +71,19 @@ public class WiredEffectOpenIframe extends InteractionWiredEffect {
     }
 
     @Override
-    public boolean saveData(ClientMessage packet, GameClient gameClient)  {
-        packet.readInt();
+    public boolean saveData(WiredSettings settings, GameClient gameClient) throws WiredSaveException {
+        String message = settings.getStringParam();
 
-        String message = packet.readString();
-
-        if(gameClient.getHabbo() == null || !gameClient.getHabbo().hasPermission(Permission.ACC_SUPERWIRED)) {
+        if (gameClient.getHabbo() == null || !gameClient.getHabbo().hasPermission(Permission.ACC_SUPERWIRED)) {
             message = Emulator.getGameEnvironment().getWordFilter().filter(message, null);
-            message = message.substring(0, Math.min(message.length(), Emulator.getConfig().getInt("hotel.wired.message.max_length", 100)));
+            message = message.substring(0,
+                    Math.min(message.length(), Emulator.getConfig().getInt("hotel.wired.message.max_length", 100)));
         }
 
-        packet.readInt();
+        int delay = settings.getDelay();
 
-        int delay = packet.readInt();
-
-        if(delay > Emulator.getConfig().getInt("hotel.wired.max_delay", 20))
-            System.out.println("Delay too long");
+        if (delay > Emulator.getConfig().getInt("hotel.wired.max_delay", 20))
+            throw new WiredSaveException("Delay too long");
 
         this.message = message;
         this.setDelay(delay);
@@ -114,12 +113,11 @@ public class WiredEffectOpenIframe extends InteractionWiredEffect {
     public void loadWiredData(ResultSet set, Room room) throws SQLException {
         String wiredData = set.getString("wired_data");
 
-        if(wiredData.startsWith("{")) {
+        if (wiredData.startsWith("{")) {
             JsonData data = WiredHandler.getGsonBuilder().create().fromJson(wiredData, JsonData.class);
             this.setDelay(data.delay);
             this.message = data.message;
-        }
-        else {
+        } else {
             this.message = "";
 
             if (wiredData.split("\t").length >= 2) {

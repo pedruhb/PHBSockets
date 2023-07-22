@@ -1,6 +1,7 @@
 package com.eu.habbo.phbsockets;
 
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.items.ItemInteraction;
 import com.eu.habbo.habbohotel.messenger.MessengerBuddy;
 import com.eu.habbo.habbohotel.permissions.PermissionSetting;
 import com.eu.habbo.habbohotel.users.Habbo;
@@ -16,9 +17,14 @@ import com.eu.habbo.phbsockets.websockets.WebSocketManager;
 import com.eu.habbo.phbsockets.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.*;
+import com.eu.habbo.phbsockets.wireds.effects.WiredEffectOpenIframe;
+import com.eu.habbo.phbsockets.wireds.effects.WiredEffectOpenNewTab;
+import com.eu.habbo.phbsockets.wireds.effects.WiredEffectSendUserVideoImage;
+import com.eu.habbo.phbsockets.wireds.effects.WiredEffectShowRoomMessage;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
 import com.eu.habbo.plugin.events.users.*;
 import gnu.trove.map.hash.THashMap;
@@ -74,14 +80,16 @@ public class Main extends HabboPlugin implements EventListener {
             f.setAccessible(true);
             incoming = (THashMap<Integer, Class<? extends MessageHandler>>) f.get(packetManager);
             incoming.remove(Incoming.RequestWearingBadgesEvent);
-            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RequestWearingBadgesEvent, OverrideRequestWearingBadgesEvent.class);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.RequestWearingBadgesEvent,
+                    OverrideRequestWearingBadgesEvent.class);
             incoming.remove(Incoming.YoutubeRequestPlaylists);
-            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.YoutubeRequestPlaylists, OverrideYoutubeRequestPlaylists.class);
+            Emulator.getGameServer().getPacketManager().registerHandler(Incoming.YoutubeRequestPlaylists,
+                    OverrideYoutubeRequestPlaylists.class);
         } catch (Exception e) {
             LOGGER.error(e.getMessage());
         }
 
-        final ICallable callable1 = (ICallable)new FurnitureClickedEvent();
+        final ICallable callable1 = (ICallable) new FurnitureClickedEvent();
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(99), callable1);
         Emulator.getGameServer().getPacketManager().registerCallable(Integer.valueOf(210), callable1);
 
@@ -111,17 +119,22 @@ public class Main extends HabboPlugin implements EventListener {
 
     @EventHandler
     public void onUserDisconnectEvent(UserDisconnectEvent e) {
-        WebSocketClient conn = WebSocketManager.getInstance().getClientManager().getWebSocketClientForHabbo(e.habbo.getHabboInfo().getId());
-        if(conn != null) {
+        WebSocketClient conn = WebSocketManager.getInstance().getClientManager()
+                .getWebSocketClientForHabbo(e.habbo.getHabboInfo().getId());
+        if (conn != null) {
             WebSocketManager.getInstance().getClientManager().disposeClient(conn);
         }
     }
 
     @EventHandler
-    public static void onUserLoginEvent(UserLoginEvent event){
-        PHBWebSocket.sendWSForUser(new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(), event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()), event.habbo);
+    public static void onUserLoginEvent(UserLoginEvent event) {
+        PHBWebSocket.sendWSForUser(
+                new SessionDataComposer(event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getUsername(),
+                        event.habbo.getHabboInfo().getCredits(), event.habbo.getHabboInfo().getLook()),
+                event.habbo);
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT event_alert, sex_enabled FROM users WHERE id = ?")) {
+                PreparedStatement statement = connection
+                        .prepareStatement("SELECT event_alert, sex_enabled FROM users WHERE id = ?")) {
             statement.setInt(1, event.habbo.getHabboInfo().getId());
             try (ResultSet set = statement.executeQuery()) {
                 if (set.next()) {
@@ -130,12 +143,12 @@ public class Main extends HabboPlugin implements EventListener {
                 }
             }
         } catch (SQLException e) {
-           LOGGER.error(e.getMessage());
+            LOGGER.error(e.getMessage());
         }
     }
 
     @EventHandler
-    public void onUserTalk(com.eu.habbo.plugin.events.users.UserTalkEvent event){
+    public void onUserTalk(com.eu.habbo.plugin.events.users.UserTalkEvent event) {
 
         String fromPlayer = event.habbo.getHabboInfo().getUsername();
         String mensagem = event.chatMessage.getMessage();
@@ -143,14 +156,20 @@ public class Main extends HabboPlugin implements EventListener {
 
         /// Respoder menção.
         if (event.habbo.getHabboStats().cache.contains("replymention")) {
-            Habbo habbo2 = Emulator.getGameEnvironment().getHabboManager().getHabbo(event.habbo.getHabboStats().cache.get("replymention").toString());
+            Habbo habbo2 = Emulator.getGameEnvironment().getHabboManager()
+                    .getHabbo(event.habbo.getHabboStats().cache.get("replymention").toString());
             if (habbo2 != null) {
 
-                PHBWebSocket.sendWSForUser(new MentionComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer, event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getLook(), roomid), habbo2);
+                PHBWebSocket.sendWSForUser(
+                        new MentionComposer("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, fromPlayer,
+                                event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getLook(), roomid),
+                        habbo2);
 
-                event.habbo.whisper(Emulator.getTexts().getValue("phbsockets.mention.replied").replace("%username%", habbo2.getHabboInfo().getUsername()));
+                event.habbo.whisper(Emulator.getTexts().getValue("phbsockets.mention.replied").replace("%username%",
+                        habbo2.getHabboInfo().getUsername()));
                 event.setCancelled(true);
-                event.habbo.talk("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem, event.chatMessage.getBubble());
+                event.habbo.talk("@" + habbo2.getHabboInfo().getUsername() + " " + mensagem,
+                        event.chatMessage.getBubble());
                 event.habbo.getHabboStats().cache.remove("replymention");
 
             } else {
@@ -167,17 +186,24 @@ public class Main extends HabboPlugin implements EventListener {
                 String mensagemCortada = mensagem.substring(1);
                 String[] mensagemsplitada = mensagemCortada.split(" ");
                 String para = mensagemsplitada[0];
-                OutgoingWebMessage enviar = new MentionComposer(mensagem, fromPlayer, event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getLook(), roomid);
+                OutgoingWebMessage enviar = new MentionComposer(mensagem, fromPlayer,
+                        event.habbo.getHabboInfo().getId(), event.habbo.getHabboInfo().getLook(), roomid);
 
                 /// @everyone
-                if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_everyone").setting == PermissionSetting.ALLOWED && para.equalsIgnoreCase("everyone")) {
+                if (event.habbo.getHabboInfo().getRank().getPermissions()
+                        .get("acc_mention_everyone").setting == PermissionSetting.ALLOWED
+                        && para.equalsIgnoreCase("everyone")) {
                     PHBWebSocket.sendWSForAll(enviar);
                 }
 
                 /// @staff
-                else if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_staff").setting == PermissionSetting.ALLOWED && para.equals("staff") || event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_staff").setting == PermissionSetting.ALLOWED && para.equals("sa")) {
+                else if (event.habbo.getHabboInfo().getRank().getPermissions()
+                        .get("acc_mention_staff").setting == PermissionSetting.ALLOWED && para.equals("staff")
+                        || event.habbo.getHabboInfo().getRank().getPermissions()
+                                .get("acc_mention_staff").setting == PermissionSetting.ALLOWED && para.equals("sa")) {
                     for (Habbo habbo : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos().values()) {
-                        if (habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_staff").setting == PermissionSetting.DISALLOWED)
+                        if (habbo.getHabboInfo().getRank().getPermissions()
+                                .get("acc_mention_staff").setting == PermissionSetting.DISALLOWED)
                             continue;
                         PHBWebSocket.sendWSForUser(enviar, habbo);
                     }
@@ -185,26 +211,35 @@ public class Main extends HabboPlugin implements EventListener {
                 }
 
                 // @room
-                else if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_room").setting == PermissionSetting.ALLOWED && para.equalsIgnoreCase("room")) {
+                else if (event.habbo.getHabboInfo().getRank().getPermissions()
+                        .get("acc_mention_room").setting == PermissionSetting.ALLOWED
+                        && para.equalsIgnoreCase("room")) {
                     for (Habbo habbo : event.habbo.getClient().getHabbo().getHabboInfo().getCurrentRoom().getHabbos()) {
                         PHBWebSocket.sendWSForUser(enviar, habbo);
                     }
                 }
 
                 // @friends
-                else if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_friends").setting == PermissionSetting.ALLOWED && para.equalsIgnoreCase("friends") || event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_friends").setting == PermissionSetting.ALLOWED && para.equalsIgnoreCase("amigos")) {
-                    for (MessengerBuddy user : event.habbo.getClient().getHabbo().getMessenger().getFriends().values()) {
-                        if(user.getOnline() == 0)
+                else if (event.habbo.getHabboInfo().getRank().getPermissions()
+                        .get("acc_mention_friends").setting == PermissionSetting.ALLOWED
+                        && para.equalsIgnoreCase("friends")
+                        || event.habbo.getHabboInfo().getRank().getPermissions()
+                                .get("acc_mention_friends").setting == PermissionSetting.ALLOWED
+                                && para.equalsIgnoreCase("amigos")) {
+                    for (MessengerBuddy user : event.habbo.getClient().getHabbo().getMessenger().getFriends()
+                            .values()) {
+                        if (user.getOnline() == 0)
                             continue;
                         Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(user.getUsername());
-                        if(habbo == null)
+                        if (habbo == null)
                             continue;
                         PHBWebSocket.sendWSForUser(enviar, habbo);
                     }
                 }
 
                 /// @user
-                else if (event.habbo.getHabboInfo().getRank().getPermissions().get("acc_mention_user").setting == PermissionSetting.ALLOWED) {
+                else if (event.habbo.getHabboInfo().getRank().getPermissions()
+                        .get("acc_mention_user").setting == PermissionSetting.ALLOWED) {
                     Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(para);
                     if (habbo == null || !habbo.isOnline()) {
                         event.habbo.whisper(Emulator.getTexts().getValue("phbsockets.mention.invaliduser"));
@@ -218,8 +253,18 @@ public class Main extends HabboPlugin implements EventListener {
         }
     }
 
-    public static void main(String[] args)
-    {
+    /*@EventHandler
+    public void onLoadItemsManager(EmulatorLoadItemsManagerEvent e) {
+        Emulator.getGameEnvironment().getItemManager()
+                .addItemInteraction(new ItemInteraction("wf_act_open_iframe", WiredEffectOpenIframe.class));
+        Emulator.getGameEnvironment().getItemManager()
+                .addItemInteraction(new ItemInteraction("wf_act_open_new_tab", WiredEffectOpenNewTab.class));
+        Emulator.getGameEnvironment().getItemManager()
+                .addItemInteraction(
+                        new ItemInteraction("wf_act_user_video_or_image", WiredEffectSendUserVideoImage.class));
+    }*/
+
+    public static void main(String[] args) {
         System.out.println("Don't run this separately");
     }
 }
