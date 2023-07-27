@@ -269,7 +269,8 @@ try {
         Hotel19 = document.createElement("div");
         Hotel19.id = "hotel19";
         ImageAvatar = document.createElement("img");
-        ImageAvatar.style.marginTop = "15px";
+        ImageAvatar.style.marginTop = "-15px";
+        ImageAvatar.style.marginLeft = "-22px";
         ImageAvatar.src = String(PHBSettings.functions.eventalert.avatar_image).replace("%figure%", data.userlook);
         Hotel19.appendChild(ImageAvatar);
         AlerteBody.appendChild(Hotel19);
@@ -385,7 +386,8 @@ try {
         IframeTag.width = 640;
         IframeTag.height = 360;
         IframeTag.frameborder = 0;
-        IframeTag.src = `https://www.youtube.com/embed/${data.id}?autoplay=1&origin=${location.hostname}`;
+        IframeTag.src = `https://www.youtube.com/embed/${data.id}?autoplay=1`;
+        IframeTag.allow = "autoplay"
         VideoContainer.appendChild(IframeTag);
         document.getElementById("PHBPlugin-YoutubePlayer").appendChild(VideoContainer);
         $("#PHBYTContainer").draggable({ containment: "window" });
