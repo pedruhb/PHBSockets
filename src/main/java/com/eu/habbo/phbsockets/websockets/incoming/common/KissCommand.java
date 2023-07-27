@@ -70,6 +70,10 @@ public class KissCommand extends IncomingWebMessage<KissCommand.JSONBeijarComman
                     habbo.getRoomUnit().lookAtPoint(gameClient.getHabbo().getRoomUnit().getCurrentLocation());
                     gameClient.getHabbo().getRoomUnit().lookAtPoint(habbo.getRoomUnit().getCurrentLocation());
                     gameClient.getHabbo().talk(Emulator.getTexts().getValue("commands.texts.cmd_kiss.kiss").replace("%username%", habbo.getHabboInfo().getUsername()), RoomChatMessageBubbles.HEARTS);
+
+                    gameClient.getHabbo().getRoomUnit().setEffectId(Integer.valueOf(Emulator.getConfig().getValue("phbsockets.kiss.enable")), 10);
+                    habbo.getRoomUnit().setEffectId(Integer.valueOf(Emulator.getConfig().getValue("phbsockets.kiss.enable")), 10);
+
                 }
                 else {
                     gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.texts.cmd_beijar.error"));
