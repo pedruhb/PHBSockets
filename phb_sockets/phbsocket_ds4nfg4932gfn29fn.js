@@ -387,7 +387,7 @@ try {
         IframeTag.height = 360;
         IframeTag.frameborder = 0;
         IframeTag.src = `https://www.youtube.com/embed/${data.id}?autoplay=1`;
-        IframeTag.allow = "autoplay"
+        IframeTag.allow = "autoplay";
         VideoContainer.appendChild(IframeTag);
         document.getElementById("PHBPlugin-YoutubePlayer").appendChild(VideoContainer);
         $("#PHBYTContainer").draggable({ containment: "window" });
@@ -915,7 +915,7 @@ try {
             divBox.style.cursor = "pointer";
             divBox.title = PHBSettings.texts.youtubetv.play;
             divBox.onclick = function () {
-                document.getElementById("youtube_frame").innerHTML = "<iframe class=\"youtube\" width=\"431\" height=\"302\" src=\"https://www.youtube.com/embed/" + video.video_id + "?autoplay=1\&origin=" + location.hostname + "\" allow=\"autoplay;\"></iframe>";
+                document.getElementById("youtube_frame").innerHTML = "<iframe class=\"youtube\" width=\"431\" height=\"302\" src=\"https://www.youtube.com/embed/" + video.video_id + "?autoplay=1\" allow=\"autoplay\"></iframe>";
             };
             PTitle = document.createElement("p");
             PTitle.classList.add("txt_1");
@@ -1092,7 +1092,8 @@ try {
         IframeTag.width = 350;
         IframeTag.height = 100;
         IframeTag.frameborder = 0;
-        IframeTag.src = `https://www.youtube.com/embed/${data.video_id}?autoplay=1&origin=${location.hostname}`;
+        IframeTag.src = `https://www.youtube.com/embed/${data.video_id}?autoplay=1`;
+        IframeTag.allow = "autoplay";
         VideoContainer.appendChild(IframeTag);
         document.getElementById("PHBPlugin-YoutubePlayer").appendChild(VideoContainer);
         $("#PHBYTContainer").draggable({ containment: "window" });
