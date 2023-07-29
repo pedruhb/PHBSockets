@@ -133,12 +133,13 @@ public class Main extends HabboPlugin implements EventListener {
                 event.habbo);
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
                 PreparedStatement statement = connection
-                        .prepareStatement("SELECT event_alert, sex_enabled FROM users WHERE id = ?")) {
+                        .prepareStatement("SELECT event_alert, sex_enabled, nitro_enabled FROM users WHERE id = ?")) {
             statement.setInt(1, event.habbo.getHabboInfo().getId());
             try (ResultSet set = statement.executeQuery()) {
                 if (set.next()) {
                     event.habbo.getHabboStats().cache.put("event_alert", set.getString("event_alert"));
                     event.habbo.getHabboStats().cache.put("sex_enabled", set.getString("sex_enabled"));
+                    event.habbo.getHabboStats().cache.put("nitro_enabled", set.getString("nitro_enabled"));
                 }
             }
         } catch (SQLException e) {
