@@ -2,7 +2,6 @@ package com.eu.habbo.phbsockets.eventloader;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
-import com.eu.habbo.phbsockets.commands.DisableSexCommand;
 import com.eu.habbo.phbsockets.Main;
 import com.eu.habbo.phbsockets.commands.*;
 import org.slf4j.Logger;
@@ -31,6 +30,7 @@ public class LoadPlayerCommands {
             CommandHandler.addCommand(new HotelOpenIframePopUpCommand("cmd_hoteliframe", Emulator.getTexts().getValue("commands.cmd_hoteliframe.keys").split(";")));
             CommandHandler.addCommand(new DisableEventAlertCommand("cmd_disablealertevent", Emulator.getTexts().getValue("commands.cmd_disablealertevent.keys").split(";")));
             CommandHandler.addCommand(new DisableSexCommand("cmd_disablesex", Emulator.getTexts().getValue("commands.cmd_disablesex.keys").split(";")));
+            CommandHandler.addCommand(new NitroCommand("cmd_nitro", Emulator.getTexts().getValue("commands.keys.cmd_nitro").split(";")));
         } catch (Exception ex) {
             LOGGER.error(ex.getMessage());
         }

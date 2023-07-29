@@ -16,6 +16,7 @@ public class PluginDatabaseRegister {
     public static void checkPluginDB() {
         registerUserEnum("event_alert", "'true', 'false'", "true");
         registerUserEnum("sex_enabled", "'true', 'false'", "true");
+        registerUserEnum("nitro_enabled", "'true', 'false'", "false");
         CreateYoutubeTvTable();
     }
 

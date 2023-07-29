@@ -38,6 +38,7 @@ public class LoadPermissions {
         reloadPermissions = registerPermission("cmd_roomiframe", "'0', '1', '2'", "2", reloadPermissions);
         reloadPermissions = registerPermission("acc_override_sex", "'0', '1'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_disablesex", "'0', '1', '2'", "2", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_nitro", "'0', '1'", "0", reloadPermissions);
 
         if (reloadPermissions) {
             Emulator.getGameEnvironment().getPermissionsManager().reload();

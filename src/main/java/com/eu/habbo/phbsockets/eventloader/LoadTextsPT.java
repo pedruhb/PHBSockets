@@ -179,6 +179,12 @@ public class LoadTextsPT {
             Emulator.getTexts().register("commands.text.cmd_disablesex.disabled", "O sexo foi desativado!");
             Emulator.getTexts().register("commands.cmd_disablesex.keys", "disablesex;enablesex;desativarsexo");
             Emulator.getTexts().register("commands.description.cmd_disablesex", ":desativarsexo - Ativa/desativa sexo.");
+
+            Emulator.getTexts().register("commands.keys.cmd_nitro", "nitrar;fastevent");
+            Emulator.getTexts().register("commands.description.cmd_nitro", ":nitrar - Desativa/Ativa nitro em eventos.");
+            Emulator.getTexts().register("commands.text.cmd_nitro.enabled", "Agora você será enviado para quartos de eventos automaticamente.");
+            Emulator.getTexts().register("commands.text.cmd_nitro.disabled", "Agora você não será enviado para quartos de eventos automaticamente.");
+            
         } catch (Exception ex) {
            LOGGER.info(ex.getMessage());
         }

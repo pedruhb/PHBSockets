@@ -179,6 +179,12 @@ public class LoadTextsEN {
             Emulator.getTexts().register("commands.text.cmd_disablesex.disabled", "Sex disabled!");
             Emulator.getTexts().register("commands.cmd_disablesex.keys", "disablesex;enablesex");
             Emulator.getTexts().register("commands.description.cmd_disablesex", ":disablesex - Enable/disable sex command.");
+
+            Emulator.getTexts().register("commands.keys.cmd_nitro", "nitrar;fastevent");
+            Emulator.getTexts().register("commands.description.cmd_nitro", ":nitrar - Enable/disable fast follow in events.");
+            Emulator.getTexts().register("commands.text.cmd_nitro.enabled", "Now you will be sent to event rooms automatically.");
+            Emulator.getTexts().register("commands.text.cmd_nitro.disabled", "Now you will not be sent to event rooms automatically.");
+            
         } catch (Exception ex) {
            LOGGER.info(ex.getMessage());
         }

@@ -1,16 +1,19 @@
 package com.eu.habbo.phbsockets.commands;
 
+import java.util.Map;
+
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
+import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.rooms.RoomState;
+import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.messages.outgoing.rooms.ForwardToRoomComposer;
 import com.eu.habbo.phbsockets.websockets.PHBWebSocket;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.EventAlertComposer;
 
-public class EventAlertSocketCommand extends Command
-{
-    public EventAlertSocketCommand(String permission, String[] keys)
-    {
+public class EventAlertSocketCommand extends Command {
+    public EventAlertSocketCommand(String permission, String[] keys) {
         super(permission, keys);
     }
 
@@ -29,17 +32,46 @@ public class EventAlertSocketCommand extends Command
             roomName = message.toString();
         }
 
-        if(Integer.valueOf(Emulator.getConfig().getValue("phbsockets.eventalert.openroom.enabled")) == 1) {
+        if (Integer.valueOf(Emulator.getConfig().getValue("phbsockets.eventalert.openroom.enabled")) == 1) {
             gameClient.getHabbo().getHabboInfo().getCurrentRoom().setState(RoomState.OPEN);
         }
 
-        PHBWebSocket.sendWSForAllEvent(new EventAlertComposer(roomName.replace("\"", "'"), user, gameClient.getHabbo().getHabboInfo().getId(), gameClient.getHabbo().getHabboInfo().getLook(), roomid), roomid);
+        PHBWebSocket.sendWSForAllEvent(new EventAlertComposer(roomName.replace("\"", "'"), user,
+                gameClient.getHabbo().getHabboInfo().getId(), gameClient.getHabbo().getHabboInfo().getLook(), roomid),
+                roomid);
 
-        if(Integer.valueOf(Emulator.getConfig().getValue("phbsockets.eventalert.closeroom.enabled")) == 1) {
+        if (Integer.valueOf(Emulator.getConfig().getValue("phbsockets.eventalert.closeroom.enabled")) == 1) {
             Emulator.getThreading().run(() -> {
                 gameClient.getHabbo().getHabboInfo().getCurrentRoom().setState(RoomState.LOCKED);
             }, Integer.valueOf(Emulator.getConfig().getValue("phbsockets.eventalert.closeroom.time")) * 1000);
         }
+
+        /// nitro command
+        for (Map.Entry<Integer, Habbo> set : Emulator.getGameEnvironment().getHabboManager().getOnlineHabbos()
+                .entrySet()) {
+                    
+            Habbo habbo = set.getValue();
+
+            String nitro_enabled = habbo.getHabboStats().cache.get("nitro_enabled").toString();
+
+            if (nitro_enabled.equals("false") || nitro_enabled.contains("false"))
+                continue;
+
+            Room room = habbo.getHabboInfo().getCurrentRoom();
+
+            if (room != null) {
+                Emulator.getGameEnvironment().getRoomManager().logExit(habbo);
+
+                room.removeHabbo(habbo, true);
+
+                habbo.getHabboInfo().setCurrentRoom(null);
+            }
+
+            Emulator.getGameEnvironment().getRoomManager().enterRoom(habbo, gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId(), "", true);
+
+            habbo.getClient().sendResponse(new ForwardToRoomComposer(gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId()));
+        }
+
         return true;
     }
 
