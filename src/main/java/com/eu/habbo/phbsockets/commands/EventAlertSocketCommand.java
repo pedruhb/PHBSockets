@@ -67,9 +67,10 @@ public class EventAlertSocketCommand extends Command {
                 habbo.getHabboInfo().setCurrentRoom(null);
             }
 
-            Emulator.getGameEnvironment().getRoomManager().enterRoom(habbo, gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId(), "", true);
-
-            habbo.getClient().sendResponse(new ForwardToRoomComposer(gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId()));
+            if(gameClient.getHabbo().getHabboInfo().getCurrentRoom() != null){
+                Emulator.getGameEnvironment().getRoomManager().enterRoom(habbo, gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId(), "", true);
+                habbo.getClient().sendResponse(new ForwardToRoomComposer(gameClient.getHabbo().getHabboInfo().getCurrentRoom().getId()));
+            }
         }
 
         return true;
