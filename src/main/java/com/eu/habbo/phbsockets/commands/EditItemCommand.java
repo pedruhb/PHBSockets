@@ -140,8 +140,8 @@ public class EditItemCommand extends Command
             if(!gameClient.getHabbo().getHabboStats().cache.containsKey("editaritem")) {
                 gameClient.getHabbo().getHabboStats().cache.put("editaritem", true);
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_edititem.enabled"));
+                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_edititem.example1"));
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_edititem.example2"));
-                gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_editaritem.exemplo2"));
             } else {
                 gameClient.getHabbo().whisper(Emulator.getTexts().getValue("commands.text.cmd_edititem.example3"));
                 gameClient.getHabbo().getHabboStats().cache.remove("editaritem");

@@ -1,4 +1,4 @@
-package com.eu.habbo.phbsockets.wireds.effects;
+/* package com.eu.habbo.phbsockets.wireds.effects;
 
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
@@ -210,3 +210,4 @@ public class WiredEffectSendUserVideoImage extends InteractionWiredEffect {
         }
     }
 }
+ */

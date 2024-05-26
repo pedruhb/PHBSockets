@@ -17,9 +17,9 @@ import com.eu.habbo.phbsockets.websockets.WebSocketManager;
 import com.eu.habbo.phbsockets.websockets.clients.WebSocketClient;
 import com.eu.habbo.phbsockets.websockets.outgoing.OutgoingWebMessage;
 import com.eu.habbo.phbsockets.websockets.outgoing.common.*;
-import com.eu.habbo.phbsockets.wireds.effects.WiredEffectOpenIframe;
+/* import com.eu.habbo.phbsockets.wireds.effects.WiredEffectOpenIframe;
 import com.eu.habbo.phbsockets.wireds.effects.WiredEffectOpenNewTab;
-import com.eu.habbo.phbsockets.wireds.effects.WiredEffectSendUserVideoImage;
+import com.eu.habbo.phbsockets.wireds.effects.WiredEffectSendUserVideoImage; */
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
